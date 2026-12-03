@@ -27,14 +27,25 @@ class Map:
         self.locations=[]
         self.type=type
     def add_location(self,l):
-        self.locations.append(l)
+        self.locations.append(l) 
     def add_position(self):
         for i in range(self.width):
             for j in range(self.length):
                 for k in range(len(self.locations)):
                     if self.locations[k].does_point_exist((i,j))==True:
-                        #if  len(self.locations[k].points)==1:
-                        self.positions[(i,j)]=" X " 
+                        if  len(self.locations[k].points)==1:
+                            self.positions[(i,j)]=" X "
+                        else:
+                            m=[]
+                            for l in range (len(self.locations[k].points)):
+                                m.append(self.locations[k].points[l][1])
+                            n=set(m)
+                            print(n)
+                            print(m)
+                            if len(n)>1:
+                                self.positions[(i,j)]="¯¯¯"
+                            else:
+                                self.positions[(i,j)]=" |"
                     elif (i,j) not in self.positions :
                         self.positions[(i,j)]=" * "
 # make dictionary for self.positions
@@ -44,11 +55,17 @@ class Map:
             for j in range(self.length):
                     print(self.positions[(i,j)],end="")
 
-map=Map(3,4)
-tree=Location("tree",[(0,0),"obstacle")
+map=Map(10,10)
+tree=Location("tree",[(0,0)],"obstacle")
 stairs=Location("stairs",[(2,1)],"obstacle")
+rock=Location("rock",[(3,2)],"obstacle")
+wall=Location("wall",[(0,2),(0,3)],"obstacle")
+wall_s=Location("wall",[(1,2),(2,2)],"obstacle")
 map.add_location(tree)
 map.add_location(stairs)
+map.add_location(rock)
+map.add_location(wall)
+map.add_location(wall_s)
 map.add_position()
 map.draw_map()
 
